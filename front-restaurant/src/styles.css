@@ -1,1 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+
+body {
+  /* Fondo con la Opción 2 y una capa oscura para legibilidad */
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1935&auto=format&fit=crop');
+  
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  color: #ffffff; /* Texto base en blanco */
+}
+
+/* Efecto Moderno (Glassmorphism) para las tarjetas */
+.card {
+  background-color: rgba(255, 255, 255, 0.9) !important; /* Blanco casi opaco */
+  backdrop-filter: blur(10px); /* Desenfoque del fondo */
+  border: none !important;
+  border-radius: 15px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+  color: #212529; /* El texto dentro de las cards sigue siendo oscuro para leer bien */
+}
+
+/* Títulos principales fuera de las cards */
+h2.text-primary {
+  color: #ffffff !important; 
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  font-weight: 800;
+}
+
+/* Ajuste para que la tabla sea legible */
+.table {
+  background-color: transparent !important;
+}
+
+.table-dark {
+  --bs-table-bg: #212529; /* Encabezado de tabla bien sólido */
+}

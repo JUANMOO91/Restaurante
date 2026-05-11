@@ -3,9 +3,25 @@
     <h2 class="text-primary fw-bold">
       📦 Gestión de Inventario
     </h2>
-    <button class="btn btn-success shadow-sm" routerLink="/inventario/nuevo">
-      <i class="bi bi-plus-circle"></i> Nuevo Platillo
+    <button class="btn btn-success shadow-sm px-4" routerLink="/inventario/nuevo">
+      <i class="bi bi-plus-circle me-1"></i> Nuevo Platillo
     </button>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="input-group shadow-sm">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="bi bi-search text-muted"></i>
+        </span>
+        <input 
+          type="text" 
+          class="form-control border-start-0 ps-0" 
+          placeholder="Buscar producto o categoría..."
+          #txtSearch
+          (input)="searchTerm.set(txtSearch.value)">
+      </div>
+    </div>
   </div>
 
   <div class="card shadow-sm border-0">
@@ -18,38 +34,69 @@
               <th>Categoría</th>
               <th>Precio</th>
               <th>Stock</th>
-              <th class="pe-4">Acciones</th>
+              <th class="pe-4 text-center">Acciones</th>
             </tr>
           </thead>
           <tbody>
             
-            @for (item of productos(); track item.id) {
+            @for (item of productosFiltrados(); track item.id) {
             <tr>
-              <td class="ps-4 fw-semibold">{{ item.nombre }}</td>
-              <td>
-                <span class="badge bg-info text-dark">{{ item.categoria }}</span>
+              <td class="ps-4">
+                <div class="d-flex align-items-center">
+                  <img [src]="item.imagenUrl || 'https://via.placeholder.com/150?text=Sin+Foto'" 
+                       alt="Foto de {{item.nombre}}"
+                       class="rounded-circle me-3 shadow-sm border" 
+                       style="width: 45px; height: 45px; object-fit: cover;">
+                  
+                  <span class="fw-semibold text-dark">{{ item.nombre }}</span>
+                </div>
               </td>
-              <td>${{ item.precio }}</td>
+              
               <td>
-                <span class="badge" [ngClass]="item.stock > 20 ? 'bg-success' : 'bg-warning text-dark'">
-                  {{ item.stock }} unidades
-                </span>
+                <span class="badge bg-info text-dark px-3">{{ item.categoria }}</span>
               </td>
-              <td class="pe-4">
+              <td class="fw-bold text-success">${{ item.precio }}</td>
+              
+              <td>
+                @if (item.stock < 15) {
+                  <span class="badge bg-danger px-3">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ item.stock }} unidades
+                  </span>
+                } 
+                @else if (item.stock < 30) {
+                  <span class="badge bg-warning text-dark px-3">
+                    <i class="bi bi-exclamation-circle-fill me-1"></i> {{ item.stock }} unidades
+                  </span>
+                } 
+                @else {
+                  <span class="badge bg-success px-3">
+                    <i class="bi bi-check-circle-fill me-1"></i> {{ item.stock }} unidades
+                  </span>
+                }
+              </td>
+
+              <td class="pe-4 text-center">
                 <button class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/inventario/editar', item.id]">
-                  Editar
+                  <i class="bi bi-pencil"></i> Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger">
-                  Eliminar
+                <button 
+                  class="btn btn-sm btn-outline-danger" 
+                  (click)="eliminarProducto(item.id!)"> 
+                  <i class="bi bi-trash"></i> Eliminar
                 </button>
               </td>
             </tr>
             } @empty {
-            <tr>
-              <td colspan="5" class="text-center text-muted py-5">
-                No hay productos registrados en el inventario.
-              </td>
-            </tr>
+              <tr>
+                <td colspan="5" class="text-center text-muted py-5">
+                  <i class="bi bi-exclamation-circle fs-2 d-block mb-2"></i>
+                  @if (searchTerm()) {
+                    No se encontraron coincidencias para "<strong>{{ searchTerm() }}</strong>"
+                  } @else {
+                    No hay productos registrados en el inventario.
+                  }
+                </td>
+              </tr>
             }
 
           </tbody>

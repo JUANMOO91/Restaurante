@@ -1,19 +1,24 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { describe, it, expect, beforeEach } from 'vitest'; // Importación para Vitest
+import { InventoryListComponent } from './inventory-list'; // <--- Nombre corregido
+import { RouterModule } from '@angular/router';
+import { provideRouter } from '@angular/router';
 
-import { InventoryList } from './inventory-list';
-
-describe('InventoryList', () => {
-  let component: InventoryList;
-  let fixture: ComponentFixture<InventoryList>;
+describe('InventoryListComponent', () => { // <--- Nombre corregido
+  let component: InventoryListComponent;
+  let fixture: ComponentFixture<InventoryListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InventoryList],
+      imports: [InventoryListComponent], // Al ser Standalone, se importa aquí
+      providers: [
+        provideRouter([]) // Necesario porque tu componente usa RouterModule
+      ]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(InventoryList);
+    fixture = TestBed.createComponent(InventoryListComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges(); // Ejecuta ngOnInit
   });
 
   it('should create', () => {

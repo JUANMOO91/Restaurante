@@ -1,1 +1,78 @@
-<p>product-form works!</p>
+<div class="container mt-5">
+  <div class="card shadow border-0" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">{{ esEdicion ? 'Editar Insumo' : 'Nuevo Platillo' }}</h3>
+      <i class="bi bi-box-seam fs-4"></i>
+    </div>
+
+    <div class="card-body p-4">
+      <form [formGroup]="productForm" (ngSubmit)="guardar()">
+        
+        <div class="mb-3">
+          <label class="form-label fw-bold">Nombre del Producto</label>
+          <input type="text" formControlName="nombre" class="form-control" 
+                 placeholder="Ej. Hamburguesa Doble"
+                 [ngClass]="{'is-invalid': productForm.get('nombre')?.touched && productForm.get('nombre')?.invalid}">
+          <div class="invalid-feedback">El nombre es requerido (mín. 3 caracteres).</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">Categoría</label>
+          <select formControlName="categoria" class="form-select"
+                  [ngClass]="{'is-invalid': productForm.get('categoria')?.touched && productForm.get('categoria')?.invalid}">
+            <option value="">Selecciona una categoría...</option>
+            <option value="Plato Fuerte">Plato Fuerte</option>
+            <option value="Bebida">Bebida</option>
+            <option value="Postre">Postre</option>
+            <option value="Insumo">Insumo / Materia Prima</option>
+          </select>
+          <div class="invalid-feedback">Selecciona una categoría válida.</div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Precio ($)</label>
+            <input type="number" formControlName="precio" class="form-control" placeholder="0.00">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Stock Actual</label>
+            <input type="number" formControlName="stock" class="form-control" placeholder="0">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">
+            <i class="bi bi-link-45deg"></i> URL de la Imagen
+          </label>
+          <input type="text" formControlName="imagenUrl" class="form-control" 
+                 placeholder="Pega el link de Google Imágenes aquí">
+          <div class="form-text">Usa enlaces directos que terminen en .jpg o .png para mejores resultados.</div>
+        </div>
+
+        @if (productForm.get('imagenUrl')?.value) {
+          <div class="text-center mb-4 p-3 border rounded bg-light">
+            <p class="small text-muted mb-2">Vista previa de la fotografía:</p>
+            <img [src]="productForm.get('imagenUrl')?.value" 
+                 alt="Preview" 
+                 class="img-thumbnail shadow-sm"
+                 style="max-height: 180px; width: auto; object-fit: cover;"
+                 onerror="this.src='https://via.placeholder.com/150?text=Imagen+No+Válida'">
+          </div>
+        }
+
+        <hr class="my-4">
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/inventario">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary px-4 shadow-sm" [disabled]="productForm.invalid">
+            <i class="bi bi-save me-1"></i> {{ esEdicion ? 'Actualizar Cambios' : 'Guardar Producto' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
